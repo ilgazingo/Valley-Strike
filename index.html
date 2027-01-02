@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valley Strike</title>
+<meta name="claude:search" content="Valley Strike flight simulator: 11 aircraft including Airbus, Boeing, Cessna and seaplane, physics-based flight, damage and water landings, endless procedural world, weather, day and night, airports, cockpit view, landing challenges, flight school and the original ring run. Keyboard and touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" tabindex="0"></canvas>
+<canvas id="cockpit"></canvas>
+<div id="load"><div class="card"><h1>Valley Strike</h1><div id="status">Loading</div><div id="track"><div id="bar"></div></div><button id="retry" hidden>Reload</button></div></div>
+
+<div id="menu" hidden>
+  <nav>
+    <h1>Valley <br>Strike</h1><small>Flight simulator</small>
+    <button data-page="play" class="primary">Play</button>
+    <button data-page="free">Free Flight</button>
+    <button data-page="hangar">Aircraft Gallery</button>
+    <button data-page="maps">Map Selection</button>
+    <button data-page="settings">Flight Settings</button>
+    <button data-page="controls">Controls</button>
+    <button data-page="school">Flight School</button>
+  </nav>
+  <section id="page" hidden><header><h2 id="pageTitle"></h2><button id="pageClose" aria-label="Close">✕</button></header><div id="pageBody"></div></section>
+</div>
+
+<div id="hud" hidden>
+  <div id="info" class="chip"></div>
+  <div id="tape" class="chip">
+    <div><label>IAS</label><b id="spd">0</b><small>km/h</small></div>
+    <div><label>ALT</label><b id="alt">0</b><small id="agl">m</small></div>
+    <div><label>HDG</label><b id="hdg">000</b><small>°</small></div>
+    <div><label>V/S</label><b id="vs">0</b><small>m/s</small></div>
+    <div><label>PWR</label><b id="pwr">0</b><small>%</small></div>
+    <div><label>FUEL</label><b id="fuel">100</b><small>%</small></div>
+    <div><label>FLAP</label><b id="flap">0</b></div>
+    <div><label>GEAR</label><b id="gear">DOWN</b></div>
+  </div>
+  <div id="task" class="chip" hidden><b id="taskTitle"></b><div id="taskText"></div></div>
+  <div id="nav" hidden><span id="arrow">▲</span><div id="ndist"></div></div>
+  <div id="rings" class="chip" hidden><b id="score">0</b><div>lap <span id="lap">0</span> s · best <span id="best">–</span></div></div>
+  <div id="warn"></div>
+</div>
+<div id="toast"></div><div id="rec"></div>
+<div id="bar2" hidden><button data-act="menu">☰</button><button data-act="pause">⏸</button><button data-act="camera">📷 <span id="camName">Chase</span></button><button data-act="hud">HUD</button></div>
+
+<div id="touch" hidden>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="rudder"><button data-hold="yawL">⟲ rudder</button><button data-hold="yawR">rudder ⟳</button></div>
+  <div id="thr"><label>THR</label><input id="thrSlider" type="range" min="0" max="100" value="0" orient="vertical"></div>
+  <div id="tbtns"><button data-act="gear">Gear</button><button data-act="flapDown">Flap +</button><button data-act="flapUp">Flap −</button><button data-hold="brake">Brake</button><button data-act="lights">Lights</button></div>
+</div>
+
+<div id="overlay" hidden><div class="card"><h2 id="ovTitle"></h2><div id="ovBody"></div><div id="ovButtons"></div></div></div>
+<div id="clip" hidden><div class="card"><video id="clipVideo" controls loop muted autoplay playsinline></video><p id="clipNote">The clip has no sound.</p><button id="save" class="primary">Save video</button> <button id="close">Back to flying</button></div></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
